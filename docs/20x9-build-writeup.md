@@ -267,6 +267,26 @@ For patch-only source generation without building APKs:
 cargo run --manifest-path tools/aspect_builder/Cargo.toml -- --patch-only
 ```
 
+## Narrower-than-16:9 menu/cinematic handling
+
+The wide 20:9 fix centers non-gameplay 16:9 content by using a wider camera and negative `xview`:
+
+```text
+20:9 non-stage: camera/view 480x216, port 480x216, xview=-48, yview=0
+```
+
+That approach must **not** be inverted for narrower aspects. A 4:3 build using `wview=288` and `xview=48` crops the original 384-wide menu/cinematic canvas.
+
+For narrower-than-16:9 variants, preserve the full original 384-wide content and make the non-gameplay camera taller to match the target aspect, then scale that camera into the smaller port:
+
+```text
+4:3  non-stage: view 384x288, port 288x216, xview=0, yview=-36
+3:2  non-stage: view 384x256, port 324x216, xview=0, yview=-20
+1:1  non-stage: view 384x384, port 216x216, xview=0, yview=-84
+```
+
+This keeps menus/cinematics fully visible by shrinking the 16:9 authored content instead of cropping it. Actual gameplay rooms still use the requested target camera size (`288x216`, `324x216`, or `216x216`) because those variants intentionally change gameplay framing.
+
 ## Igor / GameMaker build behavior
 
 GameMaker Igor can successfully run Gradle but still exit non-zero with:

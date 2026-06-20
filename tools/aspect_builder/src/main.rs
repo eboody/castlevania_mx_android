@@ -139,6 +139,37 @@ fn write(path: impl AsRef<Path>, text: String) -> io::Result<()> {
     fs::write(path, text)
 }
 
+#[derive(Clone, Copy)]
+struct NonStageView {
+    view_w: i32,
+    view_h: i32,
+    xview: i32,
+    yview: i32,
+}
+
+fn nonstage_view(v: Variant) -> NonStageView {
+    if v.width >= MENU_BASE_WIDTH {
+        NonStageView {
+            view_w: v.width,
+            view_h: HEIGHT,
+            xview: (MENU_BASE_WIDTH - v.width) / 2,
+            yview: 0,
+        }
+    } else {
+        // Narrower-than-16:9 app surfaces cannot show the original 384x216
+        // menu/cinematic canvas by shifting horizontally; that crops content.
+        // Keep the full 384px content width and make the camera taller to match
+        // the target aspect, then render it into the narrower port.
+        let view_h = MENU_BASE_WIDTH * HEIGHT / v.width;
+        NonStageView {
+            view_w: MENU_BASE_WIDTH,
+            view_h,
+            xview: 0,
+            yview: (HEIGHT - view_h) / 2,
+        }
+    }
+}
+
 fn replace_once(text: String, old: &str, new: &str, context: &str) -> io::Result<String> {
     let count = text.matches(old).count();
     if count != 1 {
@@ -151,7 +182,7 @@ fn replace_once(text: String, old: &str, new: &str, context: &str) -> io::Result
 }
 
 fn patch_variant(root: &Path, v: Variant) -> io::Result<()> {
-    let menu_xview = (MENU_BASE_WIDTH - v.width) / 2;
+    let menu = nonstage_view(v);
 
     let other = root.join("objects/objMain/Other_4.gml");
     let text = read(&other)?;
@@ -237,31 +268,38 @@ scope.mx_ui_video_width_min = (__mx_actual_stage ? 480 : 384);\n\
 scope.mx_ui_video_height_min = camera_view_h;";
     let new = format!("#region CAMERA\n\
 // Generated aspect build: {label}, {width}x{height}.\n\
-// Non-stage rooms use xview={menu_xview} so original 384-wide content is centered.\n\
+// Non-stage rooms preserve the original 384x216 content. Wide variants center it with xview; narrow variants use a taller camera and scale it into the narrower port.\n\
 if (surface_exists(application_surface)) {{\n\
 \tsurface_resize(application_surface, {width}, {height});\n\
 }}\n\
 display_set_gui_size({width}, {height});\n\
-var camera_view_w = {width};\n\
-var camera_view_h = {height};\n\
+var camera_view_w = {menu_view_w};\n\
+var camera_view_h = {menu_view_h};\n\
+var camera_port_w = {width};\n\
+var camera_port_h = {height};\n\
 var camera_port_x = 0;\n\
 var camera_view_x = {menu_xview};\n\
+var camera_view_y = {menu_yview};\n\
 var __mx_actual_stage = string_starts_with(room_get_name(room), \"rmStage\") && rmStage_NULL != room;\n\
 if (__mx_actual_stage) {{\n\
+\tcamera_view_w = {width};\n\
+\tcamera_view_h = {height};\n\
 \tcamera_view_x = 0;\n\
+\tcamera_view_y = 0;\n\
 }}\n\
 scope.mx_ui_video_width_min = (__mx_actual_stage ? {width} : 384);\n\
-scope.mx_ui_video_height_min = camera_view_h;", label=v.label, width=v.width, height=HEIGHT, menu_xview=menu_xview);
-    write(
-        &spawn,
-        replace_once(text, old, &new, "objSpawnPlayer camera block")?,
-    )?;
+scope.mx_ui_video_height_min = (__mx_actual_stage ? {height} : 216);", label=v.label, width=v.width, height=HEIGHT, menu_view_w=menu.view_w, menu_view_h=menu.view_h, menu_xview=menu.xview, menu_yview=menu.yview);
+    let text = replace_once(text, old, &new, "objSpawnPlayer camera block")?;
+    let text = text.replace("view_set_wport(view_camera, camera_view_w);", "view_set_wport(view_camera, camera_port_w);");
+    let text = text.replace("view_set_hport(view_camera, camera_view_h);", "view_set_hport(view_camera, camera_port_h);");
+    let text = text.replace("camera_set_view_pos(view_camera, camera_view_x, 0);", "camera_set_view_pos(view_camera, camera_view_x, camera_view_y);");
+    write(&spawn, text)?;
 
-    patch_rooms(root, v, menu_xview)?;
+    patch_rooms(root, v, menu)?;
     Ok(())
 }
 
-fn patch_rooms(root: &Path, v: Variant, menu_xview: i32) -> io::Result<()> {
+fn patch_rooms(root: &Path, v: Variant, menu: NonStageView) -> io::Result<()> {
     for entry in fs::read_dir(root.join("rooms"))? {
         let entry = entry?;
         if !entry.file_type()?.is_dir() {
@@ -273,8 +311,12 @@ fn patch_rooms(root: &Path, v: Variant, menu_xview: i32) -> io::Result<()> {
             continue;
         }
         let actual_stage = name.starts_with("rmStage") && name != "rmStage_NULL";
-        let xview = if actual_stage { 0 } else { menu_xview };
-        let first_view = format!("{{\"hborder\":32,\"hport\":{height},\"hspeed\":-1,\"hview\":{height},\"inherit\":false,\"objectId\":null,\"vborder\":32,\"visible\":true,\"vspeed\":-1,\"wport\":{width},\"wview\":{width},\"xport\":0,\"xview\":{xview},\"yport\":0,\"yview\":0,}}", height=HEIGHT, width=v.width, xview=xview);
+        let (view_w, view_h, xview, yview) = if actual_stage {
+            (v.width, HEIGHT, 0, 0)
+        } else {
+            (menu.view_w, menu.view_h, menu.xview, menu.yview)
+        };
+        let first_view = format!("{{\"hborder\":32,\"hport\":{port_h},\"hspeed\":-1,\"hview\":{view_h},\"inherit\":false,\"objectId\":null,\"vborder\":32,\"visible\":true,\"vspeed\":-1,\"wport\":{port_w},\"wview\":{view_w},\"xport\":0,\"xview\":{xview},\"yport\":0,\"yview\":{yview},}}", port_h=HEIGHT, port_w=v.width, view_h=view_h, view_w=view_w, xview=xview, yview=yview);
         let text = read(&yy)?;
         let start = text.find("\"views\":[").ok_or_else(|| {
             io::Error::new(
@@ -308,7 +350,7 @@ fn patch_rooms(root: &Path, v: Variant, menu_xview: i32) -> io::Result<()> {
 }
 
 fn verify_variant_source(root: &Path, v: Variant) -> io::Result<()> {
-    let menu_xview = (MENU_BASE_WIDTH - v.width) / 2;
+    let menu = nonstage_view(v);
     let mut stage = 0;
     let mut nonstage = 0;
     let mut bad = Vec::new();
@@ -323,16 +365,27 @@ fn verify_variant_source(root: &Path, v: Variant) -> io::Result<()> {
         let actual_stage = name.starts_with("rmStage") && name != "rmStage_NULL";
         let expected = if actual_stage {
             format!(
-                "\"wport\":{},\"wview\":{},\"xport\":0,\"xview\":0",
+                "\"hport\":{},\"hspeed\":-1,\"hview\":{},\"inherit\":false",
+                HEIGHT, HEIGHT
+            )
+        } else {
+            format!(
+                "\"hport\":{},\"hspeed\":-1,\"hview\":{},\"inherit\":false",
+                HEIGHT, menu.view_h
+            )
+        };
+        let expected2 = if actual_stage {
+            format!(
+                "\"wport\":{},\"wview\":{},\"xport\":0,\"xview\":0,\"yport\":0,\"yview\":0",
                 v.width, v.width
             )
         } else {
             format!(
-                "\"wport\":{},\"wview\":{},\"xport\":0,\"xview\":{}",
-                v.width, v.width, menu_xview
+                "\"wport\":{},\"wview\":{},\"xport\":0,\"xview\":{},\"yport\":0,\"yview\":{}",
+                v.width, menu.view_w, menu.xview, menu.yview
             )
         };
-        if s.contains(&expected) && s.contains("\"enableViews\":true") {
+        if s.contains(&expected) && s.contains(&expected2) && s.contains("\"enableViews\":true") {
             if actual_stage {
                 stage += 1;
             } else {
