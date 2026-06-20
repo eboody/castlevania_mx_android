@@ -1,6 +1,14 @@
 /// @desc skybox + parallax
 if (skybox_sprite && noone != skybox_background) {
-	draw_sprite(skybox_sprite, layer_background_get_index(skybox_background), camera_get_view_x(view_camera), camera_get_view_y(view_camera));
+	// 20:9/aspect builds: skybox sprites are authored at the original 384-wide view,
+	// but the gameplay camera can be wider (480 for 20:9). The room's native sky
+	// background layer is hidden in Room Start and redrawn here as screen-space art,
+	// so draw it across the active camera width instead of at sprite native width.
+	var skybox_x = camera_get_view_x(view_camera);
+	var skybox_y = camera_get_view_y(view_camera);
+	var skybox_w = camera_get_view_width(view_camera);
+	var skybox_h = sprite_get_height(skybox_sprite);
+	draw_sprite_stretched(skybox_sprite, layer_background_get_index(skybox_background), skybox_x, skybox_y, skybox_w, skybox_h);
 }
 
 if (0 < parallax_count) {
