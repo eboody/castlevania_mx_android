@@ -41,19 +41,20 @@ if (exit_stage) {
 
 #region CAMERA
 // 20:9 build with 16:9 menus/cinematics: actual stage rooms use 480x216;
-// cinematic/menu rooms that spawn the player stay centered 384x216 inside a 480x216 surface.
+// cinematic/menu rooms that spawn the player use a 480-wide camera looking from x=-48 so 384-wide content is centered without moving the render port.
 if (surface_exists(application_surface)) {
 	surface_resize(application_surface, 480, 216);
 }
 display_set_gui_size(480, 216);
-var camera_view_w = 384;
+var camera_view_w = 480;
 var camera_view_h = 216;
-var camera_port_x = 48;
-if (string_starts_with(room_get_name(room), "rmStage") && rmStage_NULL != room) {
-	camera_view_w = 480;
-	camera_port_x = 0;
+var camera_port_x = 0;
+var camera_view_x = -48;
+var __mx_actual_stage = string_starts_with(room_get_name(room), "rmStage") && rmStage_NULL != room;
+if (__mx_actual_stage) {
+	camera_view_x = 0;
 }
-scope.mx_ui_video_width_min = camera_view_w;
+scope.mx_ui_video_width_min = (__mx_actual_stage ? 480 : 384);
 scope.mx_ui_video_height_min = camera_view_h;
 
 // buffer zone to follow, keeps player in the centre
@@ -68,6 +69,7 @@ view_set_wport(view_camera, camera_view_w);
 view_set_hport(view_camera, camera_view_h);
 view_set_xport(view_camera, camera_port_x);
 view_set_yport(view_camera, 0);
+camera_set_view_pos(view_camera, camera_view_x, 0);
 
 // point at target, with reasonable margin when scrolling
 camera_set_view_target(view_camera, player_spawned);
