@@ -6,3 +6,6 @@ build/
 *.jks
 *.log
 .DS_Store
+
+# Rust build output
+tools/aspect_builder/target/
