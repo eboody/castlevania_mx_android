@@ -121,6 +121,7 @@ function mx_main_globals() {
 	// defaults before loading existing savefile
 	scope.mx_settings_video_fullscreen = false;
 	scope.mx_settings_video_scale = scope.mx_ui_video_scale_min;
+	scope.mx_settings_video_aspect = mx_aspect_default_index();
 	scope.mx_settings_audio_volume_bgm = 0.8;
 	scope.mx_settings_audio_volume_sfx = 0.8;
 	scope.mx_settings_input_volume_rumble = 0.8;
@@ -388,6 +389,7 @@ function mx_default_settings() {
 	var output = {
 		video_fullscreen: false,
 		video_scale: scope.mx_ui_video_scale_min,
+		video_aspect: mx_aspect_default_index(),
 		audio_volume_bgm: 0.8,
 		audio_volume_sfx: 0.8,
 		input_volume_rumble: 0.8,

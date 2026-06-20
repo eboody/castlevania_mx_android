@@ -1,16 +1,8 @@
-// 20:9 build with 16:9 menus/cinematics: keep the application surface 480x216,
-// but use 384-wide UI/cameras outside actual stage rooms so side bars remain.
-if (surface_exists(application_surface)) {
-	surface_resize(application_surface, 480, 216);
-}
-display_set_gui_size(480, 216);
-var __mx_room_name = room_get_name(room);
-if (string_starts_with(__mx_room_name, "rmStage") && rmStage_NULL != room) {
-	scope.mx_ui_video_width_min = 480;
-	scope.mx_ui_video_height_min = 216;
-} else {
-	scope.mx_ui_video_width_min = 384;
-	scope.mx_ui_video_height_min = 216;
+// Dynamic aspect build: selected aspect controls Android surface and gameplay camera.
+// Non-gameplay rooms keep 384-wide UI logic and get an aspect-appropriate camera.
+var __mx_aspect_room = mx_aspect_apply_room_globals();
+if (!__mx_aspect_room.actual_stage) {
+	mx_aspect_apply_camera(view_camera[0], false, __mx_aspect_room.aspect);
 }
 
 // automatically set the game to shop mode if we go into the shop

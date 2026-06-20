@@ -82,7 +82,17 @@ if (kRightTap || kLeftTap) {
 			
 				break;
 			
-			case 2: // sfx volume
+			case 2: // aspect ratio
+				scope.mx_settings_video_aspect = mx_aspect_normalize_index(scope.mx_settings_video_aspect + menu_options_change_int);
+				
+				// Apply surface/window sizing and non-gameplay camera framing immediately.
+				mx_aspect_apply_surface();
+				mx_aspect_apply_camera(view_camera[0], false);
+				mx_gfx_reset_window();
+			
+				break;
+
+			case 3: // sfx volume
 				var current_volume_sfx = menu_options_change_float + scope.mx_settings_audio_volume_sfx;
 					
 				// make sure we stay as a %
@@ -99,7 +109,7 @@ if (kRightTap || kLeftTap) {
 			
 				break;
 				
-			case 3: // bgm volume
+			case 4: // bgm volume
 				var current_volume_bgm = menu_options_change_float + scope.mx_settings_audio_volume_bgm;
 								
 				// make sure we stay as a %
@@ -118,7 +128,7 @@ if (kRightTap || kLeftTap) {
 			
 				break;
 				
-			case 4: // rumble
+			case 5: // rumble
 				var current_volume_rumble = menu_options_change_float + scope.mx_settings_input_volume_rumble;
 					
 				// make sure we stay as a %
@@ -146,22 +156,22 @@ if (kAccept || kPause) {
 		mx_audio_play_sfx(sndMenuSelect);
 		
 		// controls
-		if (5 == menu_selection) {
+		if (6 == menu_selection) {
 			room_goto(rmSettingsControls);
 		}
 		
 		// menus
-		if (6 == menu_selection) {
+		if (7 == menu_selection) {
 			room_goto(rmSettingsMenus);
 		}
 		
 		// gameplay
-		if (7 == menu_selection) {
+		if (8 == menu_selection) {
 			room_goto(rmSettingsTweaks);
 		}
 		
 		// restore defaults
-		if (8 == menu_selection) {
+		if (9 == menu_selection) {
 			////REVIEW also restore video?
 			//mx_gfx_reset_default_settings();
 			mx_audio_reset_default_settings();

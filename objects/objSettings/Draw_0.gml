@@ -30,21 +30,26 @@ for (var i = 0; i < array_length(menu_options); ++i) {
 				
 			break;
 				
-		case 2: // sfx volume
+		case 2: // aspect ratio
+			current_setting = mx_aspect_get_label(scope.mx_settings_video_aspect);
+			
+			break;
+				
+		case 3: // sfx volume
 			rounded_float = round(scope.mx_settings_audio_volume_sfx * 100);
 			
 			current_setting = 0 == rounded_float ? menu_options_settings_bool_no : string(rounded_float) + "%";
 				
 			break;
 				
-		case 3: // bgm volume
+		case 4: // bgm volume
 			rounded_float = round(scope.mx_settings_audio_volume_bgm * 100);
 			
 			current_setting = 0 == rounded_float ? menu_options_settings_bool_no : string(rounded_float) + "%";
 				
 			break;
 				
-		case 4: // rumble
+		case 5: // rumble
 			rounded_float = round(scope.mx_settings_input_volume_rumble * 100);
 			
 			current_setting = 0 == rounded_float ? menu_options_settings_bool_no : string(rounded_float) + "%";

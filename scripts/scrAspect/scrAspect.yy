@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrAspect",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrAspect",
+  "parent":{
+    "name":"_scripts",
+    "path":"folders/_scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

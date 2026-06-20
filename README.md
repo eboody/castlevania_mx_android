@@ -110,46 +110,50 @@ parPlayer.x - 192 ... parPlayer.x + 192
 
 That left the widened side areas without rain. The fix spawns particles across the live camera bounds, with padding for diagonal motion.
 
-## Build tooling
+## Dynamic aspect-ratio build
 
-The reusable builder lives here:
+Current work is moving from separate fixed-aspect APKs to one runtime-selectable APK.
+
+The in-game Settings menu now has an **Aspect Ratio** row that cycles through:
+
+```text
+20:9
+16:9
+4:3
+3:2
+1:1
+```
+
+The setting is saved in `settings.sav` as `video_aspect` and loaded on startup. The current default remains `20:9` so existing patched installs behave like the previous `castlevania_mx.20x9.apk` unless the user changes the setting.
+
+A dynamic APK can be built with the normal Igor Android package flow. The current local output is:
+
+```text
+/home/eran/Roms/androidgames/castlevania_mx.dynamic-aspect.apk
+```
+
+The important runtime code lives in:
+
+```text
+scripts/scrAspect/scrAspect.gml
+objects/objMain/Other_4.gml
+objects/objMain/Step_0.gml
+objects/objSpawnPlayer/Create_0.gml
+objects/objSettings/*
+scripts/scrSave/scrSave.gml
+```
+
+## Fixed-variant builder
+
+Earlier fixed-variant builds were generated with the Rust tool in:
 
 ```text
 tools/aspect_builder/
 ```
 
-Run from the repository root:
+That tool documents and preserves the separate-APK workflow, but the active direction is the dynamic runtime setting above. If you need to regenerate separate fixed APKs from this dynamic branch, update the builder first or use the pre-dynamic commit history where the build-time replacement blocks still match.
 
-```bash
-cargo run --manifest-path tools/aspect_builder/Cargo.toml
-```
-
-Build only one variant:
-
-```bash
-cargo run --manifest-path tools/aspect_builder/Cargo.toml -- --only 20x9
-cargo run --manifest-path tools/aspect_builder/Cargo.toml -- --only 4x3
-```
-
-Generate patched source workspaces without building APKs:
-
-```bash
-cargo run --manifest-path tools/aspect_builder/Cargo.toml -- --patch-only
-```
-
-Generated variant workspaces are written under:
-
-```text
-../aspect_variants/
-```
-
-APK outputs are written to:
-
-```text
-/home/eran/Roms/androidgames/
-```
-
-Expected APK names:
+Historical fixed APK names were:
 
 ```text
 castlevania_mx.20x9.apk

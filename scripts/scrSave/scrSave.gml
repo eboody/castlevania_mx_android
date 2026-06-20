@@ -220,6 +220,7 @@ function mx_savefile_save_settings() {
 	
 	scope.mx_settings.video_fullscreen				= scope.mx_settings_video_fullscreen;
 	scope.mx_settings.video_scale					= scope.mx_settings_video_scale;
+	scope.mx_settings.video_aspect					= scope.mx_settings_video_aspect;
 	scope.mx_settings.audio_volume_bgm				= scope.mx_settings_audio_volume_bgm;
 	scope.mx_settings.audio_volume_sfx				= scope.mx_settings_audio_volume_sfx;
 	scope.mx_settings.input_volume_rumble			= scope.mx_settings_input_volume_rumble;
@@ -260,10 +261,16 @@ function mx_savefile_load_settings() {
 		if (!variable_instance_exists(scope.mx_settings, "tweak_auto_climb")) {
 			scope.mx_settings.tweak_auto_climb = false;
 		}
+		
+		// added in aspect-ratio build, default to current 20:9 behavior
+		if (!variable_instance_exists(scope.mx_settings, "video_aspect")) {
+			scope.mx_settings.video_aspect = mx_aspect_default_index();
+		}
 	}
 	
 	scope.mx_settings_video_fullscreen				= scope.mx_settings.video_fullscreen;
 	scope.mx_settings_video_scale					= scope.mx_settings.video_scale;
+	scope.mx_settings_video_aspect					= mx_aspect_normalize_index(scope.mx_settings.video_aspect);
 	scope.mx_settings_audio_volume_bgm				= scope.mx_settings.audio_volume_bgm;
 	scope.mx_settings_audio_volume_sfx				= scope.mx_settings.audio_volume_sfx;
 	scope.mx_settings_input_volume_rumble			= scope.mx_settings.input_volume_rumble;

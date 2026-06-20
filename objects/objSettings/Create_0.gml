@@ -16,6 +16,7 @@ menu_options_settings_bool_no = "Off";
 menu_options = [
 	"Fullscreen",
 	"Window Scale",
+	"Aspect Ratio",
 	"Sound Volume",
 	"Music Volume",
 	"Controller Rumble",
@@ -26,7 +27,7 @@ menu_options = [
 	"Save & return to Title",
 ];
 menu_options_max = array_length(menu_options) - 1; // menu options go from 0 to this number
-menu_options_max_settings = 4; // last option that has settings change
+menu_options_max_settings = 5; // last option that has settings change
 
 // show an icon next to each option
 // sprite is 16x16 but is not perfectly centred

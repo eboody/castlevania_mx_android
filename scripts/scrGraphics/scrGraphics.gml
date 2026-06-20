@@ -85,7 +85,8 @@ function mx_gfx_reset_window() {
 		window_set_fullscreen(scope.mx_settings_video_fullscreen);
 	} else {
 		window_set_fullscreen(scope.mx_settings_video_fullscreen);
-		window_set_size(scope.mx_ui_video_width_min * scope.mx_settings_video_scale, scope.mx_ui_video_height_min * scope.mx_settings_video_scale);
+		var __mx_aspect = mx_aspect_get();
+		window_set_size(__mx_aspect.width * scope.mx_settings_video_scale, __mx_aspect.height * scope.mx_settings_video_scale);
 		
 		// must be last to properly place after a change to fullscreen OFF
 		window_center();
