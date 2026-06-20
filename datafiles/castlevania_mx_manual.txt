@@ -1,0 +1,237 @@
+
+                       Castlevania MX
+                       --------------
+                    Made by Mordenkainen
+             For Castlevania's 40th Anniversary
+
+============================================================
+This is a derivative work of the Castlevania game originally
+released in 1986 by Konami Industry Co., Ltd.
+
+This fan-game is not affiliated with Konami and is provided
+FREE of charge, enjoy!
+============================================================
+
+
+MANUAL : TABLE OF CONTENTS
+--------------------------
+	  I. Default controls
+	 II. Choosing difficulty
+	III. Moving around
+	 IV. Subweapons
+	  V. Other pickups
+	 VI. Shop upgrades
+	VII. Settings Tweaks
+   VIII. Speedrunning
+
+
+
+I. Default controls
+-------------------
+In the Settings > Controls menu you can rebind all controls, whether you use a keyboard or a controller.
+If you change any binding, you can also reset to these defaults in the Settings > Restore Defaults menu.
+While XInput controllers are fully supported, YMMV if you use any other type of controller.
+
+							Controller		Keyboard
+
+	Move right				d-pad right		arrow-key right
+	Move left				d-pad left		arrow-key left
+	Crouch / aim-down		d-pad down		arrow-key down
+	Climb stairs / aim-up	d-pad up		arrow-key up
+
+	Jump					A				Space
+	Whip attack				X				Enter
+	Subweapon				B				Right-Shift
+	Defensive power			Y				E
+
+	Lock-aim				L1				Left-Shift
+
+	Status					Select			Tab
+	Pause					Start			Escape
+
+	Accept / Next			A				Enter
+	Cancel / Back			B				Backspace
+
+You can also rebind the Accept and Cancel keys / buttons for navigating menus in the "Menus" setting.
+
+
+
+II. Choosing difficulty
+-----------------------
+When you start a new game you must choose the difficulty you want to play at.
+Normal is the recommended setting for most players.
+
+	EASY
+	Start here if you've never played any of the classic Castlevania games.
+
+		- Start every new area with 30 hearts.
+		- Simon is not knocked back when hit.
+		- Deal double the damage to bosses.
+		- Cheaper shop prices.
+		- Some enemies and bosses do not perform certain attacks.
+
+	HARD
+	Recommended if you have beat any of the classic Castlevania games from the late 80s.
+
+		- Stages have more / stronger / faster enemies.
+		- Some bosses are more aggressive or perform new attacks.
+		- Enemies never drop pork chops.
+		- More expensive shop prices, requiring you to find most of the secret treasures.
+		- Upon death, always restart from the last save rather than in the stage Simon died in.
+
+	NES HARD
+	Recommended for veteran classicvania players and speedrunners.
+
+		- Same changes as HARD difficulty.
+		- Cannot use any defensive powers.
+		- Cannot use 8-way whipping or aim-lock.
+		- Simon never deals critical hits.
+		- Some further changes to make it closer to the original.
+
+	Oh what's that? You don't see the NES HARD difficulty? If you're a veteran then you already know what to do, even if you don't know where to do it in.
+
+
+
+III. Moving around
+------------------
+Simon can jump higher and farther if you hold the JUMP key / button.
+
+By default, Simon will climb stairs if you press UP (or diagonal-UP) while you approach them. Once on the stairs, you no longer have to keep pressing UP. Alternatively, by enabling the respective Settings Tweak (see section below), you can make Simon auto-start climbing stairs. In this mode you can prevent auto-climbing by pressing DOWN when Simon approaches a staircase.
+
+Simon can drop down from the middle of a staircase if you press the DOWN and JUMP keys / buttons simultaneously.
+
+Note: in the pause screen, you can select the Tutorial option for a refresher on these actions.
+
+
+IV. Subweapons
+--------------
+Simon can pickup a subweapon dropped by certain candles. Picking up another one will toss aside the current one, allowing you to choose if you wish to retrieve it. Each subweapon grants a special attack and defence, with a specific cost in hearts:
+
+					Heart cost
+				Attack		Defence
+	Dagger		1			5
+	Axe			2			2
+	Holy Water	3			3
+	Boomerang	4			1
+	StopWatch	5			2
+
+Note: defence powers cannot be used when playing on NES HARD difficulty.
+
+	Dagger
+	Attack: throw a fast but weak projectile in a straight line. Can only hit one foe.
+	Defence: heals 1 hp, like the Laurel power-up of other Castlevania games. There is a short cooldown before it can be used again.
+
+	Axe
+	Attack: throw an axe upwards in an arc.
+	Defence: grants poise, preventing the knockback effect for the next hit that damages Simon. Will expire on stage exit or when Simon is hit, whichever comes first.
+
+	Holy Water
+	Attack: throw a close-range exploding projectile that damages foes over time.
+	Defence: turns-undead where Simon is facing for two seconds. While the effect lasts, foes will be enraged and attack Simon if he turns his back on them. Note that only undead creatures, including bosses, are affected, and although Dracula is undead he is far too powerful to be turned by Simon.
+
+	Boomerang
+	Attack: throw a cross in a straight line which will come back to you hitting multiple foes on its way.
+	Defence: allows Simon to perform a back-flip dodge, reducing his hit box and moving away from imminent threats. Simon's great-grandson would end up perfecting this move.
+
+	StopWatch
+	Attack: freeze enemies and their projectiles for five seconds. Note that these still damage Simon upon contact and only the first two bosses are affected. For later bosses, this attack is very limited in what it can freeze.
+	Defence: allows Simon to double-jump. Activated by pressing Jump a second time while jumping.
+
+Very rarely, an enemy may drop one of these subweapons for Simon to pick up.
+
+
+V. Other pickups
+----------------
+Along with subweapons, Simon can pick up hearts to power the subweapon, pork chops to restore health, treasure to purchase upgrades at the Shop as well as two other special pickups:
+
+	Holy Cross
+	When Simon picks this up, all enemies on screen will be instantly annihilated.
+
+	Gold Potion
+	Simon becomes invulnerable to enemy damage for five seconds. Note that Simon will still die when falling down pits or into deep water.
+
+These pickups are usually found by hitting candelabra, and sometimes by vanquishing enemies. There are also pork chops and treasure inside hidden caches throughout the stages, where Simon will have to destroy specific blocks to reach these.
+
+
+
+VI. Shop upgrades
+-----------------
+After every boss battle Simon will have the option to upgrade either his whip, health or subweapon attacks. Even if you have a lot of gold you can only choose one upgrade per Shop visit. You can also skip purchasing an upgrade altogether.
+Each Shop has a specific price which is also modified by your game's difficulty. If Simon does not have enough gold to pay this price, he won't be able to choose an upgrade at that Shop.
+The second upgrade of each type will only be available for selection after Simon purchases the first.
+
+	Whip
+	The first upgrade turns the leather whip into the "morning star" which:
+
+		a) deals more damage.
+		b) has a slightly larger hitbox near Simon which will hit enemies that are overwhelming you.
+		c) allows Simon to use 8-way whipping. This is not available while playing in NES HARD difficulty.
+
+	The second upgrade turns the "morning star" into the Vampire Killer:
+
+		a) deals even more damage.
+		b) has a slightly larger hitbox at the far end giving you longer reach.
+		c) allows Simon to aim-lock. This is not available while playing in NES HARD difficulty.
+
+	Health
+	The first upgrade grants +3 hit points to your maximum health pool.
+	The second upgrade grants another +3 hit points to your maximum health pool.
+
+	Shot
+	The first upgrade (double-shot) allows you to throw a second subweapon attack on-screen.
+	The second upgrade (triple-shot) allows you to throw a third subweapon attack on-screen.
+
+Note: the StopWatch subweapon attack does not benefit from the double or triple-shot upgrades. Defensive powers of any subweapon also do not benefit from these upgrades.
+
+
+
+VII. Settings Tweaks
+--------------------
+In the Settings > Tweaks menu you can change specific behaviours. Except for the last one, none of these impact gameplay in any way and are only cosmetic / quality-of-life.
+By default they are all set to OFF.
+
+	Show no hearts message
+	When you try to use a subweapon and you don't have enough hearts for the specific attack / defense the game will display a warning message above Simon's head. If this tweak is OFF you will get only the auditory warning.
+
+	Show damage numbers
+	Hitting an enemy will show the raw numeric damage you dealt. Also, when your attack rolls a critical hit the game will display that fact above Simon's head.
+
+	Show run time
+	The game always keeps track of the run-time which can be viewed in the Status screen. This option makes the timer visible at all times it is running (i.e. during gameplay and in the Shop) and is mostly helpful for speedrunning. Having this option ON will turn off displaying the name of the Boss you are fighting.
+
+	Auto-skip warning screen
+	When the game starts, a warning / legal screen is shown explaining this is a completely FREE fan-made game with no association with Konami. Turning this ON will auto-skip this screen.
+
+	Auto-skip Shop dialogue
+	Before you can choose your upgrade, the mysterious Old Crone will speak with Simon imparting some words of wisdom (or madness). Turning this ON will auto-skip directly to choosing the upgrade.
+
+	Auto-skip Intro/Ending
+	This is mostly helpful for speedrunning. Turning this ON will auto-skip these cutscenes.
+
+	Auto-skip Transitions
+	This is mostly helpful for speedrunning. Turning this ON will auto-skip the cutscene after a Shop where Simon walks in front of the map showing the next stage.
+
+	Auto-climb staircases
+	Like the classic games, to start climbing a staircase you have to press UP (combined with left or right) so that Simon starts climbing a staircase. Turning this ON will make Simon auto-climb stairs simply by walking. When this tweak is enabled you can press DOWN when approaching a staircase to prevent Simon from auto-climbing.
+
+Note: every screen can always be manually skipped by pressing Accept / Cancel.
+
+
+
+VIII. Speedrunning
+------------------
+The game features a running timer at all times, generally from starting the game proper and up until the player touches Dracula's orb.
+The timer keeps running even whilst pausing the game; e.g.: to look at the status or codex pages, or while in the Shop.
+Upon death, even though your latest save is reloaded, the timer will continue and not revert back. If you quit mid-stage, the current time will be recorded on that save.
+
+The timer does NOT run in the Main Menu, Intro cutscene, Area Transition (where Simon walks in front of the map) or during the Ending cutscene.
+
+In the Settings > Tweaks menu you can enable auto-skiping several of these screens, but the only one that has an impact on this timer is the auto-skip Shop dialogue.
+Please see the previous section for an explanation of each of the specific tweaks.
+
+Once Dracula's orb is touched, the timer stops and that will be the record time shown on the Game Select screen.
+While the timer only records minutes and seconds, I suggest using the remaining Gold as a tie-break.
+Suffice to say of course, you are welcome to devise your own method of keeping track of the run time.
+
+===
+EOF

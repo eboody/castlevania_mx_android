@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndWaterSplash",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":0,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.578957,
+  "exportDir":"",
+  "name":"sndWaterSplash",
+  "parent":{
+    "name":"3. SFX",
+    "path":"folders/3. SFX.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndWaterSplash.wav",
+  "volume":1.0,
+}

@@ -1,0 +1,1 @@
+jump_direction = 1 == jump_direction ? 1 : -1;

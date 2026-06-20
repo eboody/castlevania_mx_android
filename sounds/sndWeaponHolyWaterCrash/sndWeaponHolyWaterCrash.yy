@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sndWeaponHolyWaterCrash",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":0,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.4744672,
+  "exportDir":"",
+  "name":"sndWeaponHolyWaterCrash",
+  "parent":{
+    "name":"Weapons",
+    "path":"folders/3. SFX/Weapons.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sndWeaponHolyWaterCrash.wav",
+  "volume":1.0,
+}

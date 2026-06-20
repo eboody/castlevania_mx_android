@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scrMain",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scrMain",
+  "parent":{
+    "name":"_scripts",
+    "path":"folders/_scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

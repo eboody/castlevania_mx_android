@@ -1,0 +1,8 @@
+.gmbuild*/
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.log
+.DS_Store

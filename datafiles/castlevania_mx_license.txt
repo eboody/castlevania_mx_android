@@ -1,0 +1,60 @@
+
+                       Castlevania MX
+                       --------------
+                    Made by Mordenkainen
+             For Castlevania's 40th Anniversary
+
+============================================================
+This is a derivative work of the Castlevania game originally
+released in 1986 by Konami Industry Co., Ltd.
+
+This fan-game is not affiliated with Konami and is provided
+FREE of charge, enjoy!
+============================================================
+
+
+Note: this is the license information for the assets and code that are NEW to Castlevania MX and are not directly adapted from the sources in the Credits, the later of which are covered by their respective licenses.
+
+
+
+LICENSE for the NEW Castlevania MX assets & code
+------------------------------------------------
+
+1. You MUST include this entire file ("castlevania_mx_license.txt") along with your project's distribution.
+
+2. You MUST include the following notice verbatim in your released project next to your own credits screen or file:
+
+	Includes, or adapts, assets or code from the fan-made game "Castlevania MX", a derivative work of the Castlevania game originally released in 1986 by Konami Industry Co., Ltd.
+
+3. You may ONLY include, or adapt, any of the following files into FREE projects (as in beer) that are available to the public.
+
+	3.a) This provision also excludes using, or adapting, these files into projects that, for instance but not limited to, require a Patreon membership to access or similar paid service, or paid subscription, or a one-time donation, etc.
+
+	3.b) This provision also excludes using, or adapting, these files into projects that lock access behind any kind of paywall, regardless of whether those projects are classified as alphas, or betas, or release candidates, or final releases, or any of other type.
+
+IMPORTANT: This license asserts NO CHALLENGE to Konami's copyright. I consider ALL of the following files to be derivative work of Konami's Castlevania, thus subject to their purview. Even if you satisfy the terms of this license, remember that ultimately Konami owns the Intellectual Property and may impose other constraints on you or your projects.
+
+\_graphics\collisions\sprDefenceHolyWaterMask
+\_graphics\effects\sprLeaf
+\_graphics\effects\sprLightShaftScatteredMask
+\_graphics\effects\sprWetSpecular
+\_graphics\gui\sprBannerCrimson
+\_graphics\gui\sprBannerDark
+\_graphics\gui\sprMapClassic
+\_graphics\gui\sprSprocketLine
+\_graphics\intro_ending\sprBatDistant
+\_graphics\intro_ending\sprEndSmoke
+\_graphics\intro_ending\sprTree
+\_graphics\items\sprItemGoldPotion
+\_graphics\items\sprTreasureChest
+\_graphics\uniques\sprBarrel
+\_graphics\uniques\sprCauldron
+\_graphics\uniques\sprClutterTable
+\_graphics\uniques\sprGateWoodSpikes
+\_graphics\uniques\sprOldCrone
+\_objects\* (all files in this folder)
+\_rooms\* (all files in this folder)
+\_scripts\* (all files in this folder)
+
+===
+EOF

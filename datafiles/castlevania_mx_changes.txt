@@ -1,0 +1,178 @@
+
+                       Castlevania MX
+                       --------------
+                    Made by Mordenkainen
+             For Castlevania's 40th Anniversary
+
+============================================================
+This is a derivative work of the Castlevania game originally
+released in 1986 by Konami Industry Co., Ltd.
+
+This fan-game is not affiliated with Konami and is provided
+FREE of charge, enjoy!
+============================================================
+
+
+Note: this only lists version changes; check the castlevania_mx_readme.txt file for quick start information.
+
+
+
+26.06.10
+--------
+If you're updating from a previous version, you can extract this over your existing folder. It will use your existing saves and settings.
+
+Famous last words but... unless a major bug is reported this ought to be the final version. I'm also releasing the source code separately. Have fun!
+
+FIXED visual glitch with zombie's animation when collapsing into the ground.
+FIXED black knights were using the wrong collision hitbox when charging Simon.
+CHANGE made minor visual improvements when Simon or enemies get out of water.
+FIXED black leopards were sometimes getting stuck in stairs.
+CHANGE added distinct sound to the last hit that kills a boss.
+CHANGE soundtrack for stage 17 now loops.
+FIXED visual glitch when aiming whip downwards while standing on floors.
+CHANGE blood skeletons are now slightly more aware of staircases.
+FIXED Queen Medusa's snakes were sometimes getting stuck in the wall.
+FIXED certain subweapon movements were not respecting in-stage pause.
+
+
+
+26.05.30
+--------
+If you're updating from a previous version, you can extract this over your existing folder. It will use your existing saves and settings.
+
+FIXED some lingering sub-weapons effects were not being reset after picking up a new sub-weapon (thanks to /u/LSDonkeyKong).
+FIXED the first boss was sometimes getting stuck beneath the staircase.
+FIXED run timer was not running properly when looking at the bestiary screen.
+CHANGE Queen Medusa is no longer especially vulnerable to the StopWatch.
+FIXED all three ghosts in stage 6 will no longer immediately charge Simon when the stage starts.
+CHANGE on HARD difficulty fishmen respawn a bit quicker.
+FIXED on NORMAL or HARD difficulties the Mummy bosses were not throwing the correct (more) mummy wrappings into the air.
+FIXED on rare situations Mummy bosses were getting stuck in the walls after teleporting in.
+CHANGE made the two Mummy bosses behave a tad differently from one another.
+FIXED the second skeleton on stage 7 getting stuck in the staircase.
+CHANGE tweaked spawn behaviour on skeletons in stages 13 and 17 to not rain bones on Simon when the stage starts.
+CHANGE on HARD difficulty moved the last gargoyle on stage 17 to be unavoidable.
+FIXED "Frankenstein" was not being affected by turn undead.
+
+
+
+26.05.20
+--------
+First public release, effectively version 1.0.
+
+CHANGE on EASY difficulty Simon is no longer pushed by the final boss.
+CHANGE made minor visual improvements to the final boss fight.
+CHANGE reduced audio gain for some of Loeder's tracks.
+FIXED end of stage 14 was not blocking camera from going off-screen.
+CHANGE made minor visual improvements to the floor in stage 4.
+
+
+
+26.05.15 BETA
+-------------
+Includes the final three stages (16, 17 and 18), the final boss and ending cutscene.
+
+CHANGE added rumble to "Frankenstein"'s ceiling attack.
+CHANGE rebalanced all Shop prices for EASY, NORMAL and HARD according to the stages' available gold.
+FIXED hidden stashes in stage 12 were showing the wrong block sprites.
+FIXED debug hearts were left at the start of stage 9.
+FIXED wrong sprites for the hidden stash and collapsable blocks in stages 7, 8 and 14.
+CHANGE made minor visual improvements to staircases in stage 7.
+CHANGE Queen Medusa now has a gaze attack that can petrify Simon for a couple of seconds.
+CHANGE Grim Reaper's scythe attack now pulls Simon towards him on HARD difficulty.
+CHANGE the first axe knight in stage 15 will now wait back for Simon to climb to his floor before attacking.
+OPTIM reduced total memory usage by roughly 30% by removing assets that were unused.
+OPTIM halved disk space required by removing assets that were unused.
+
+
+
+26.05.04 BETA
+-------------
+Includes three new stages (13, 14 and 15), the fifth boss and its respective Shop.
+
+FIXED Queen Medusa bestiary entry was not showing when Simon killed one of its snakes.
+FIXED "Frankenstein" & Igor bestiary entry was not showing when Simon killed Igor.
+CHANGE improved background variety in stage 12.
+CHANGE show a message when activating the gold and invulnerability cheats.
+CHANGE increased the chances of getting a small heart from candles, rather than coins.
+CHANGE added a small chance for enemies to drop sub weapons, like in the original.
+CHANGE bosses after Queen Medusa are no longer affected by the Stopwatch, like in the original.
+CHANGE Igor is now invincible on NES Hard difficulty and can only be stunned, like in the original.
+CHANGE reduced total hitpoints for the "Frankenstein" boss fight.
+
+
+
+26.04.19 BETA
+-------------
+Includes six new stages (7 through 12), the third and fourth bosses and their respective Shops.
+
+Added CHEAT codes to help with testing; press the following key when controlling Simon:
+	F1 => awards 1000 gold. You must use this BEFORE going to the Shop.
+	F2 => Simon becomes invulnerable for 10 seconds. Pits and deep water will still kill Simon.
+	F3 => Skip to the next stage. On boss stages this will skip to the Shop.
+
+CHANGE dragonskulls now throw only 2 fireballs on EASY and NORMAL difficulties.
+CHANGE dragonskulls now do not use their proximity flame attack on EASY difficulty.
+CHANGE stacked dragonskulls now face opposite directions.
+FIXED dragonskulls and ghosts not being affected by turn undead.
+FIXED Simon getting stuck in visual crouching position after crouching on stairs.
+FIXED Simon visual glitching while crouch walking down stairs.
+CHANGE golden knights now only become aggressive when Simon is near.
+CHANGE Simon must now crouch to get the stage 2 secret stash.
+CHANGE added flythrough bats near the exit of stage 4 on HARD difficulty.
+CHANGE added thornweeds to stage 5 on HARD difficulty.
+CHANGE added a small chance for enemies to drop an invulnerability potion, like in the original.
+CHANGE black leopards now roar on death.
+FIXED holy water defensive power light effects when Simon was facing left.
+FIXED boomerang defence's palette swap to remove the green tint.
+FIXED dragonskulls bestiary entry was not showing both heads.
+FIXED bestiary entries were not showing the correct hit points for some of the enemies.
+FIXED crash in some situations where Simon died on the same frame the whip was fully extended.
+FIXED horse statue dead-end in stage 6 was not blocking camera from going off-screen.
+FIXED a duplicate boss stage banner that was showing in the top-left of the screen.
+OPTIM reduced memory usage slightly in stages 2 and 6 by removing background tile graphics that are never seen.
+OPTIM reduced memory usage slightly in stages 4, 5 and 6 by compacting the sprite graphics for black knights, medusa heads and Queen Medusa.
+
+
+
+26.03.22 BETA
+-------------
+CHANGE moving platforms will now sink a few pixels when Simon is on top.
+CHANGE added small smoke plume when Simon lands hard and slighty stun Simon.
+FIXED fall damage calculation when falling through stairs.
+CHANGE added rain shine wet effect to the floor of stage 0.
+CHANGE upon death, ghosts and dragonskulls now spawn unique gibs instead of red blood.
+FIXED remove shadow casting from stage 6's broken columns in the foreground.
+FIXED destroyable floor in stage 6 not removing floor collision.
+FIXED ghosts moving too fast on EASY and NORMAL difficulties.
+CHANGE added brief text descriptions under Shop upgrades.
+CHANGE replaced the boomerang defensive power, from a slide to a back-step dodge.
+FIXED Simon falling through stairs when climbing slowly.
+CHANGE upon death, Simon will now respawn in the same stage on NORMAL difficulty.
+CHANGE medusa heads now move slower on EASY and NORMAL difficulties.
+CHANGE window scale setting will now appear disabled when using fullscreen mode.
+
+
+
+26.03.18 BETA
+-------------
+Includes three new stages (4, 5 and 6), the second boss and its respective Shop.
+
+FIXED pausing the game breaks parallax scrolling.
+FIXED boss did not visually show when it was taking damage.
+CHANGE added small delay to Fishmen respawn.
+CHANGE made minor visual improvements to staircases in stages 1, 2 and 3.
+FIXED Simon getting stuck on stairs when jumping through them.
+FIXED fall damage wrongly accumulating on some surfaces.
+CHANGE added tutorial screens to the pause menu.
+CHANGE added tweak to enable auto-climbing stairs without having to press UP.
+
+
+
+26.03.09 BETA
+-------------
+First release for early testing. Only features the first 3 stages, the first boss and its respective Shop.
+
+
+===
+EOF

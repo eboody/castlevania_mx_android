@@ -1,0 +1,173 @@
+
+                       Castlevania MX
+                       --------------
+                    Made by Mordenkainen
+             For Castlevania's 40th Anniversary
+
+============================================================
+This is a derivative work of the Castlevania game originally
+released in 1986 by Konami Industry Co., Ltd.
+
+This fan-game is not affiliated with Konami and is provided
+FREE of charge, enjoy!
+============================================================
+
+
+This information is only for developers wanting to reuse Castlevania MX in their own fan-projects.
+If you are a player you don't need to read this; go have fun!
+
+
+
+MANUAL : TABLE OF CONTENTS
+--------------------------
+	  I. Development Environment
+	 II. License
+	III. External GameMaker plug-ins
+	 IV. Music by Loeder
+	  V. Castlevania ReVamped ("RV")
+	 VI. New to Castlevania MX ("MX")
+	VII. Where to start messing?
+
+
+I. Development Environment
+--------------------------
+Castlevania MX was made using GameMaker (IDE v2024.14.2.213 Runtime v2024.14.2.256).
+While you ought to be able to load the project on more recent versions of GameMaker, obviously I can't guarantee it will work flawlessly.
+
+For the public releases I used the YYC compiler with Visual Studio 2022, but if you just want to play around with this, the (default) VM compilation option is fine.
+
+This source code was made targeting the Windows platform. Porting to other platforms will require some changes.
+
+II. License
+-----------
+You need to read the castlevania_mx_license.txt file for the full license of the code & assets which are NEW Castlevania MX.
+The sections below explain in some technical detail the project files but they're not a substitute for the above file.
+
+Castlevania MX's files have 4 different origins and licenses:
+
+A) External GameMaker plug-ins
+B) Music by Loeder
+C) Castlevania ReVamped ("RV")
+D) New to Castlevania MX ("MX")
+
+The sections below explain what these are, what files they cover and under which license they fall into.
+
+
+
+III. External GameMaker plug-ins
+--------------------------------
+MX makes use of two external GameMaker plug-ins: Input and Scribble.
+
+In MX's file structure, the files covered by this are in these folders:
+
+    \8. INPUT\* (all files in this folder)
+    \Scribble\* (all files in this folder)
+    \datafiles\libs\controllerblacklist.csv
+    \datafiles\libs\controllertypes.csv
+    \datafiles\libs\sdl2.txt
+
+Any reuse, with or without changes of your own, of these files is governed by the licenses in:
+
+    \datafiles\libs\licenses.txt
+    \datafiles\libs\scribble_license.txt
+
+
+
+IV. Music by Loeder
+-------------------
+All songs added by MX were created by Loeder which gracefully allows use in free fan-made projects, such as MX.
+
+	\_audio\* (all files in this folder)
+
+Before using any of these files in your project, I STRONGLY recommend you take a look at Loeder's license, which you can do so here: youtube.com/watch?v=1o_qC_epz7E
+
+For clarification, all other sounds and songs come from RV and are covered in the next section.
+
+
+
+V. Castlevania ReVamped ("RV")
+------------------------------
+MX uses assets (graphics, sounds and music) from the open-sourced version of that fan-made game.
+MX also adapts/changes some of these assets, but these adaptations continue to fall under this section.
+
+In MX's file structure, the files covered by this are in these folders:
+
+    RV's assets adapted (changed) for MX:
+        \_graphics\* (ALL FILES NOT EXPLICITLY MENTIONED IN THE NEXT SECTION)
+
+    RV's assets re-used as-is (no changes):
+        \1. GFX\* (all files in this folder)
+		\3. SFX\* (all files in this folder)
+		\7. FONT\* (all files in this folder)
+		\Others\Shaders\shd_pal_swapper
+
+	RV's code re-used as-is (no changes):
+		\4. SCR\credits
+		\4. SCR\palette_system
+
+Any reuse, with or without changes of your own, of these files is governed by the license in:
+
+    \datafiles\libs\revamped_readme.md
+
+I STRONGLY recommend reading through the current version which is available here: https://www.github.com/lvl4games/castlevania_revamped
+
+If you are looking to make a metroidvania fan-game I would also recommend that you base your own project on the open-sourced version of RV for most situations.
+For instance, RV supports interconnected rooms, has a greater pool of enemies, has a boss rush mode, etc.
+
+
+
+VI. New to Castlevania MX ("MX")
+--------------------------------
+All other assets and code, not specifically mentioned in the previous sections, are new to MX.
+
+	\_graphics\collisions\sprDefenceHolyWaterMask
+	\_graphics\effects\sprLeaf
+	\_graphics\effects\sprLightShaftScatteredMask
+	\_graphics\effects\sprWetSpecular
+	\_graphics\gui\sprBannerCrimson
+	\_graphics\gui\sprBannerDark
+	\_graphics\gui\sprMapClassic
+	\_graphics\gui\sprSprocketLine
+	\_graphics\intro_ending\sprBatDistant
+	\_graphics\intro_ending\sprEndSmoke
+	\_graphics\intro_ending\sprTree
+	\_graphics\items\sprItemGoldPotion
+	\_graphics\items\sprTreasureChest
+	\_graphics\uniques\sprBarrel
+	\_graphics\uniques\sprCauldron
+	\_graphics\uniques\sprClutterTable
+	\_graphics\uniques\sprGateWoodSpikes
+	\_graphics\uniques\sprOldCrone
+	\_objects\* (all files in this folder)
+	\_rooms\* (all files in this folder)
+	\_scripts\* (all files in this folder)
+
+The above list covers all that is new in MX without being an adaptation of RV or from other source covered in previous sections, e.g.: Loeder's songs.
+
+If you want to re-use / adapt from the above list into your project you need only to follow MX's license, which you can find in the castlevania_mx_license.txt file.
+
+Having said that, an IMPORTANT CONSIDERATION to keep in mind is that I consider ALL of the above to be derivative work of Konami's Castlevania, thus subject to their purview.
+
+For clarification, although many files in "\_graphics\tilesets\*" include sprite work that is new and not re-used or adapted from RV, the new art shares the same physical sprite-sheet as art adapted from RV. As a result, it's impractical to list everything separately; it's simpler if you assume ALL spritework used for the tilesets is adapted from RV.
+
+
+
+VII. Where to start messing?
+----------------------------
+1) Read through "\scripts\scrMain"
+2) Read through "\objects\objMain" (which is automatically created by rmMain - the HOME room)
+
+Once you have a good grasp on how the "main game code" works and how it flows from menus to gameplay and back you can start changing some objects. Although I tried to document and comment hidden knowledge, here are a few hints:
+
+a) things that are placeable in gameplay rooms are in the "\objects\things" folder. All other objects are only used for menus or are created through code, or behave like base classes.
+
+b) I never used "Creation Code" blocks for either rooms or instances; instead, many objects have variable definitions to tweak their individual behaviour directly from the room editor. E.g.: "\objects\things\special\objSpawnPlayer"
+
+c) the red "boxes" on staircases define where Simon can drop down from the staircase. After many tries to get this behaviour to work right without them, there were too many edge cases and I resorted to manually placing these boxes on every staircase and kept the "stair collision code" simpler.
+
+d) stage 10 has an alternative water reflection effect and I couldn't quite decide which one I liked best. If you want to see it, hide the "water_reflection_blue" layer and set the layer "water_reflection_haze" to visible.
+
+e) instance creation order is very important for certain objects like objExitStage and any of the boss spawners. Take a look at specific stages.
+
+===
+EOF

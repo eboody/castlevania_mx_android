@@ -1,0 +1,2 @@
+draw_sprite_ext(sprSubWatch, 0, parPlayer.x, parPlayer.y - 32 + bob_direction, 1, 1, 0, c_white, 1);
+draw_sprite_ext(sprSubWatchCount, show_time, parPlayer.x + 12, parPlayer.y - 32, 1, 1, 0, c_white, 1);

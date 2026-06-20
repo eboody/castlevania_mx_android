@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"bgmHeartOfFire",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":10,
+  "conversionMode":0,
+  "duration":173.45255,
+  "exportDir":"",
+  "name":"bgmHeartOfFire",
+  "parent":{
+    "name":"_BGM",
+    "path":"folders/3. SFX/_BGM.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":48000,
+  "soundFile":"bgmHeartOfFire.mp3",
+  "volume":1.0,
+}
