@@ -1,3 +1,12 @@
+// 20:9 Android build: the application surface may not exist yet on Room Start,
+// so enforce the 480x216 canvas every frame before any STOPPED/menu early-return.
+if (surface_exists(application_surface)) {
+	if (surface_get_width(application_surface) != 480 || surface_get_height(application_surface) != 216) {
+		surface_resize(application_surface, 480, 216);
+	}
+}
+display_set_gui_size(480, 216);
+
 // do NOTHING if the game is not yet started or if we quit
 if (MX_RUN_MODE.STOPPED == scope.mx_state_run_mode) {
 	// pauses the run_time and health bar is invisible (and everything else
