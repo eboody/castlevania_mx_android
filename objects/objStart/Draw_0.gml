@@ -34,7 +34,8 @@ draw_sprite(menu_options_icon, 0, menu_options_icon_x, menu_options_icon_y);
 // after selecting a new slot, user must choose a difficulty
 if (choose_difficulty) {
 	// background
-	draw_sprite_stretched(sprFadeOut, 3, 0, 0, scope.mx_ui_video_width_min, scope.mx_ui_video_height_min);
+	var __mx_aspect = mx_aspect_get();
+	draw_sprite_stretched(sprFadeOut, 3, 0, 0, __mx_aspect.width, __mx_aspect.height);
 	
 	// show mini-menu "Resume / Bestiary / Status / Quit" overlay
 	draw_sprite_stretched(sprBox, 0, choose_difficulty_box_x, choose_difficulty_box_y, choose_difficulty_box_width, choose_difficulty_box_height);

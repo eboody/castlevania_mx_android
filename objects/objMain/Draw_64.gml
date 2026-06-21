@@ -59,7 +59,8 @@ if (MX_RUN_MODE.RUNNING == scope.mx_state_run_mode || MX_RUN_MODE.PAUSED == scop
 // when paused we'll draw the mini-menu "Resume / Bestiary / Status / Quit" overlay
 if (MX_RUN_MODE.PAUSED == scope.mx_state_run_mode) {
 	// background to cover the gameplay area
-	draw_sprite_stretched(sprFadeOut, 3, 0, 0, scope.mx_ui_video_width_min, scope.mx_ui_video_height_min);
+	var __mx_aspect = mx_aspect_get();
+	draw_sprite_stretched(sprFadeOut, 3, 0, 0, __mx_aspect.width, __mx_aspect.height);
 	
 	// show mini-menu "Resume / Bestiary / Status / Quit" overlay
 	draw_sprite_stretched(sprBox, 0, menu_options_box_x, menu_options_box_y, menu_options_box_width, menu_options_box_height);

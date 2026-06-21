@@ -70,7 +70,8 @@ draw_sprite(menu_options_icon, 0, menu_options_icon_x, menu_options_icon_y);
 
 if (input_binding_scan_in_progress()) {
 	// background
-	draw_sprite_stretched(sprFadeOut, 3, 0, 0, scope.mx_ui_video_width_min, scope.mx_ui_video_height_min);
+	var __mx_aspect = mx_aspect_get();
+	draw_sprite_stretched(sprFadeOut, 3, 0, 0, __mx_aspect.width, __mx_aspect.height);
 	
 	// show mini-menu "Rebinding..." overlay
 	draw_sprite_stretched(sprBox, 0, rebinding_box_x, rebinding_box_y, rebinding_box_width, rebinding_box_height);
