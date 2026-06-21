@@ -1,4 +1,10 @@
 /// @desc skybox + parallax
+// Aspect-fit cameras can expose room coordinates outside the authored 384x216
+// canvas (20:9 side pillars, narrow-aspect top/bottom fit bands). GameMaker can
+// leave stale pixels in those regions when the camera/surface shape changes, so
+// explicitly clear the whole frame before normal room drawing fills the content.
+draw_clear(c_black);
+
 if (skybox_sprite && noone != skybox_background) {
 	// 20:9/aspect builds: skybox sprites are authored at the original 384-wide view,
 	// but the gameplay camera can be wider (480 for 20:9). The room's native sky
