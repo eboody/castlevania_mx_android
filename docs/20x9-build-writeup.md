@@ -347,3 +347,133 @@ The working 20:9 build is not just a global width change. The successful recipe 
 5. Patch player-spawn camera setup the same way for cinematic rooms that spawn the player.
 6. Rebuild with Igor, manually handling the final-copy quirk if needed.
 7. Verify with `zipalign`, `apksigner`, `aapt`, and on-device visual testing.
+
+## Runtime aspect menu update
+
+The separate fixed-aspect APK workflow was later replaced by a single runtime-selectable Android APK. The in-game Settings screen now includes an **Aspect Ratio** row with:
+
+```text
+20:9
+16:9
+4:3
+3:2
+1:1
+```
+
+The selected value is stored in settings as `video_aspect`, mirrored at runtime as `global.mx_settings_video_aspect`, and defaults to `20:9` so existing patched installs keep the behavior of the previous `castlevania_mx.20x9.apk` unless changed by the player.
+
+The runtime implementation centralizes all aspect math in:
+
+```text
+scripts/scrAspect/scrAspect.gml
+```
+
+That helper owns:
+
+- `mx_aspect_get()` — maps the selected index to `{ label, slug, width, height }`
+- `mx_aspect_apply_surface()` — keeps `application_surface` and GUI size matched to the selected output size
+- `mx_aspect_is_actual_stage()` — detects gameplay stages (`rmStage*`, excluding `rmStage_NULL`)
+- `mx_aspect_get_camera_config()` — calculates gameplay vs non-gameplay camera shapes
+- `mx_aspect_apply_camera()` — applies view size, port size, port position, and camera position
+
+The Settings menu integration touches:
+
+```text
+objects/objSettings/Create_0.gml
+objects/objSettings/Draw_0.gml
+objects/objSettings/Step_0.gml
+scripts/scrSave/scrSave.gml
+scripts/scrMain/scrMain.gml
+```
+
+When the user changes the aspect row, the settings room immediately resizes the app surface, reapplies the non-gameplay camera config, and resets the window. The choice is saved by the existing settings cleanup/save event path, so it persists across launches.
+
+The key rule did not change: gameplay rooms use the selected output size directly, while menus/cinematics use the fit/center strategy from this writeup.
+
+For example, at `20:9`:
+
+```text
+gameplay:     view 480x216, port 480x216, xview=0
+non-gameplay: view 480x216, port 480x216, xview=-48
+```
+
+At `4:3`:
+
+```text
+gameplay:     view 288x216, port 288x216, xview=0, yview=0
+non-gameplay: view 384x288, port 288x216, xview=0, yview=-36
+```
+
+This lets one APK switch between all supported aspect ratios without rebuilding.
+
+## Black bars / stale side-content fix
+
+After dynamic aspect switching, one more issue showed up in 20:9 non-gameplay rooms. Returning from gameplay to the title could show sky/background in the side pillar areas that were supposed to be black.
+
+There were two related causes:
+
+1. Some pixels could be stale from the previous camera/surface state.
+2. In 20:9 non-gameplay rooms, the wider camera can actively draw room background/sky into the side regions before the title/menu finishes drawing.
+
+The first mitigation was to clear the frame to black early in the existing skybox/parallax draw path:
+
+```text
+objects/objMain/Draw_72.gml
+```
+
+```gml
+draw_clear(c_black);
+```
+
+That prevents old pixels from surviving between frames, but it is not enough if later background drawing paints into the side bars again.
+
+The final fix adds a Draw End overlay:
+
+```text
+objects/objMain/Draw_73.gml
+```
+
+registered in:
+
+```text
+objects/objMain/objMain.yy
+```
+
+The Draw End event calls:
+
+```gml
+mx_aspect_draw_black_bars();
+```
+
+That helper lives in `scripts/scrAspect/scrAspect.gml`. It does nothing in actual gameplay stages, because gameplay is supposed to use the full selected aspect. In non-gameplay rooms it draws opaque black rectangles over the regions outside the authored `384x216` content after normal room/background drawing has completed.
+
+For 20:9 non-gameplay rooms, the camera is `480x216` with `xview=-48`, so the visible coordinate range is:
+
+```text
+x = -48..432
+y = 0..216
+```
+
+The authored menu/title canvas is:
+
+```text
+x = 0..384
+y = 0..216
+```
+
+So Draw End paints:
+
+```text
+left bar:  x=-48..0
+right bar: x=384..432
+```
+
+For narrow non-gameplay modes, the same helper paints the top/bottom bands created by the taller fit camera. Example for 4:3:
+
+```text
+visible camera: x=0..384, y=-36..252
+authored menu:  x=0..384, y=0..216
+black bars:     y=-36..0 and y=216..252
+```
+
+This overlay must run after normal room/background drawing. Clearing early is useful, but the late overlay is what guarantees the bars stay black even if a room background, skybox, fade, or transition draws into those coordinates.
