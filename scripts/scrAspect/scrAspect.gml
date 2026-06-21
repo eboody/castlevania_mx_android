@@ -144,3 +144,46 @@ function mx_aspect_apply_room_globals() {
 	
 	return { aspect: aspect, actual_stage: actual_stage };
 };
+
+function mx_aspect_draw_black_bars() {
+	// Gameplay rooms intentionally use the full selected camera. Bars are only
+	// for menu/cinematic/non-gameplay fit modes where the authored canvas is
+	// still 384x216 inside a wider/taller camera.
+	if (mx_aspect_is_actual_stage()) {
+		return;
+	}
+	
+	var aspect = mx_aspect_get();
+	var camera_config = mx_aspect_get_camera_config(false, aspect);
+	var view_left = camera_config.xview;
+	var view_top = camera_config.yview;
+	var view_right = view_left + camera_config.view_w;
+	var view_bottom = view_top + camera_config.view_h;
+	
+	var old_colour = draw_get_colour();
+	var old_alpha = draw_get_alpha();
+	
+	draw_set_colour(c_black);
+	draw_set_alpha(1);
+	
+	// Wider-than-16:9 non-gameplay: cover the side pillars outside x=0..384.
+	if (0 > view_left) {
+		draw_rectangle(view_left, view_top, 0, view_bottom, false);
+	}
+	
+	if (384 < view_right) {
+		draw_rectangle(384, view_top, view_right, view_bottom, false);
+	}
+	
+	// Narrower-than-16:9 non-gameplay: cover the top/bottom bands outside y=0..216.
+	if (0 > view_top) {
+		draw_rectangle(0, view_top, 384, 0, false);
+	}
+	
+	if (216 < view_bottom) {
+		draw_rectangle(0, 216, 384, view_bottom, false);
+	}
+	
+	draw_set_alpha(old_alpha);
+	draw_set_colour(old_colour);
+};
