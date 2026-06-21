@@ -49,10 +49,10 @@ if [[ ! -d "$MAIN_DIR" ]]; then
   exit 1
 fi
 
-# GameMaker generates API 26+ adaptive icon XML files named @drawable/icon.
-# Some launchers/system splash paths keep resolving those XML wrappers, which made
-# debugging icon changes ambiguous. Use the density PNGs directly instead.
-rm -f "$MAIN_DIR"/res/drawable-*-v26/icon.xml
+# Keep GameMaker's generated API 26+ adaptive icon XML files. This matches the
+# Castlevania ReVamped build that successfully used `${options_dir}/../icon.png`
+# for every legacy/adaptive icon slot; launchers expect the adaptive wrappers on
+# modern Android.
 
 # Android 12+ always shows a system splash before app content. Make that handoff
 # black/transparent so the user sees GameMaker's configured splash asset instead
