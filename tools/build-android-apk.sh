@@ -94,7 +94,25 @@ from pathlib import Path
 p = Path('/home/eran/Roms/androidgames/castlevania_mx_build/.gmbuild_dynamic/cache/Android/Default/com.mordenkainen.castlevaniamx/src/main/AndroidManifest.xml')
 s = p.read_text()
 s = s.replace('android:theme="@style/Theme.AppCompat.NoActionBar"', 'android:theme="@style/CmxLaunchTheme"')
+if 'android.permission.VIBRATE' not in s:
+    s = s.replace('<uses-permission android:name="android.permission.INTERNET" />', '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />')
 p.write_text(s)
+
+# GameMaker's GML device_vibrate() crashes this runner on Android touch input.
+# Patch the generated GLSurfaceView to perform native Android haptics for
+# virtual-control touch downs instead. This is Java-side, so it does not route
+# through the unstable GML device_vibrate path.
+view = Path('/home/eran/Roms/androidgames/castlevania_mx_build/.gmbuild_dynamic/cache/Android/Default/com.mordenkainen.castlevaniamx/src/main/java/com/mordenkainen/castlevaniamx/DemoGLSurfaceView.java')
+vs = view.read_text()
+if 'import android.view.HapticFeedbackConstants;' not in vs:
+    vs = vs.replace('import android.view.MotionEvent;\n', 'import android.view.MotionEvent;\nimport android.view.HapticFeedbackConstants;\n')
+helper = '''\n\tprivate void cmxHapticForVirtualControls(MotionEvent event)\n\t{\n\t\tint action = event.getActionMasked();\n\t\tif (action != MotionEvent.ACTION_DOWN && action != MotionEvent.ACTION_POINTER_DOWN) {\n\t\t\treturn;\n\t\t}\n\n\t\tint index = event.getActionIndex();\n\t\tfloat x = event.getX(index);\n\t\tfloat y = event.getY(index);\n\t\tfloat w = Math.max(1.0f, getWidth());\n\t\tfloat h = Math.max(1.0f, getHeight());\n\n\t\t// Match the ReVamped-style virtual controls generously in raw view pixels:\n\t\t// D-pad lower-left, face/shoulder buttons right side, START/SELECT top-center.\n\t\tboolean inDpad = (x <= w * 0.30f && y >= h * 0.38f);\n\t\tboolean inButtons = (x >= w * 0.68f && y >= h * 0.20f);\n\t\tboolean inStartSelect = (x >= w * 0.34f && x <= w * 0.66f && y <= h * 0.20f);\n\n\t\tif (inDpad || inButtons || inStartSelect) {\n\t\t\tperformHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);\n\t\t}\n\t}\n'''
+if 'private void cmxHapticForVirtualControls' not in vs:
+    marker = '    public boolean onTouchEvent(final MotionEvent event) {'
+    vs = vs.replace(marker, helper + '\n' + marker)
+if 'cmxHapticForVirtualControls(event);' not in vs:
+    vs = vs.replace('    public boolean onTouchEvent(final MotionEvent event) {\n\n\t\tint source = event.getSource();', '    public boolean onTouchEvent(final MotionEvent event) {\n\n\t\tcmxHapticForVirtualControls(event);\n\n\t\tint source = event.getSource();')
+view.write_text(vs)
 PY
 
 cd "$GRADLE_ROOT"
